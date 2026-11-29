@@ -1,0 +1,16 @@
+name: Feature request
+description: Propose a feature or improvement
+title: "feat: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and objective
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and out of scope
+    validations:
+      required: true

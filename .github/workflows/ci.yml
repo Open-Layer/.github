@@ -1,0 +1,32 @@
+name: CI
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  governance:
+    uses: ./.github/workflows/governance.yml
+    with:
+      required-files: |
+        README.md
+        profile/README.md
+        CONTRIBUTING.md
+        AGENTS.md
+        SECURITY.md
+        CODE_OF_CONDUCT.md
+        SUPPORT.md
+        .github/PULL_REQUEST_TEMPLATE.md
+        .github/ISSUE_TEMPLATE/bug.yml
+        .github/ISSUE_TEMPLATE/feature.yml
+        .github/ISSUE_TEMPLATE/decision.yml
+        .github/ISSUE_TEMPLATE/config.yml
+        workflow-templates/ci.yml
+        workflow-templates/ci.properties.json
+  secrets:
+    uses: ./.github/workflows/secret-scan.yml
