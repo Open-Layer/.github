@@ -1,0 +1,16 @@
+name: Decision proposal
+description: Propose a technical or product decision
+title: "decision: "
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and decision required
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Alternatives, benefits, risks and recommendation
+    validations:
+      required: true

@@ -1,0 +1,45 @@
+name: Governance
+on:
+  workflow_call:
+    inputs:
+      required-files:
+        description: Newline-separated local files required by the calling repository
+        type: string
+        default: README.md
+permissions:
+  contents: read
+jobs:
+  governance:
+    name: Governance
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Required files
+        env:
+          REQUIRED_FILES: ${{ inputs.required-files }}
+        run: |
+          set -eu
+          while IFS= read -r file; do
+            [ -n "$file" ] || continue
+            test -s "$file" || { printf 'Missing or empty: %s\n' "$file"; exit 1; }
+          done <<< "$REQUIRED_FILES"
+      - name: Whitespace check
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -eu
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            git diff --check "$BASE_SHA" HEAD
+          else
+            git show --format= --check HEAD
+          fi
+      - name: Conventional PR title
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          printf '%s\n' "$PR_TITLE" | grep -Eq '^(feat|fix|refactor|perf|docs|test|chore|ci|build|revert)(\([[:alnum:]_. /-]+\))?!?: .+'

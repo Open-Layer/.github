@@ -1,0 +1,22 @@
+name: CI
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  governance:
+    uses: Open-Layer/.github/.github/workflows/governance.yml@main
+    with:
+      required-files: |
+        README.md
+        AGENTS.md
+  secrets:
+    uses: Open-Layer/.github/.github/workflows/secret-scan.yml@main
+  # Add project-specific lint, type checking, builds and tests here.
+  # Pin reusable workflows to a reviewed commit SHA for reproducibility.
