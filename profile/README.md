@@ -29,6 +29,7 @@ Our mission is to empower developers, businesses, and communities through open-s
 | ✉️ **OpenMail** | Self-hosted webmail client with a unified inbox, multiple IMAP/SMTP accounts, and flexible sending identities. |
 | 📦 **OpenDeploy** | Lightweight, self-hosted platform for deploying and managing applications, containers, and services with simplicity. |
 | 💬 **OpenSMS** | Android-based SMS gateway that enables applications to send SMS messages through a REST API. |
+| ⚡ **[FastActions](https://github.com/Open-Layer/FastActions)** | A Chrome extension with quick actions for web design and development. |
 
 ## 🧭 Our philosophy
 
