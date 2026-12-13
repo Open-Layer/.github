@@ -25,10 +25,10 @@ Our mission is to empower developers, businesses, and communities through open-s
 
 | Project | Description |
 | :--- | :--- |
-| 🛰️ **OpenGPS** | Open-source GPS tracking and fleet management platform. |
-| ✉️ **OpenMail** | Self-hosted webmail client with a unified inbox, multiple IMAP/SMTP accounts, and flexible sending identities. |
-| 📦 **OpenDeploy** | Lightweight, self-hosted platform for deploying and managing applications, containers, and services with simplicity. |
-| 💬 **OpenSMS** | Android-based SMS gateway that enables applications to send SMS messages through a REST API. |
+| 🛰️ **[OpenGPS](https://github.com/Open-Layer/OpenGPS)** | Open-source GPS tracking and fleet management platform. |
+| ✉️ **[OpenMail](https://github.com/Open-Layer/OpenMail)** | Self-hosted webmail client with a unified inbox, multiple IMAP/SMTP accounts, and flexible sending identities. |
+| 📦 **[OpenDeploy](https://github.com/Open-Layer/OpenDeploy)** | Lightweight, self-hosted platform for deploying and managing applications, containers, and services with simplicity. |
+| 💬 **[OpenSMS](https://github.com/Open-Layer/OpenSMS)** | Android-based SMS gateway that enables applications to send SMS messages through a REST API. |
 | ⚡ **[FastActions](https://github.com/Open-Layer/FastActions)** | A Chrome extension with quick actions for web design and development. |
 
 ## 🧭 Our philosophy
